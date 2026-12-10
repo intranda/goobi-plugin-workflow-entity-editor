@@ -16,7 +16,6 @@ import java.util.Set;
 import java.util.UUID;
 
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.lang.StringUtils;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -44,6 +43,7 @@ import de.intranda.goobi.plugins.model.RelationshipType;
 import de.intranda.goobi.plugins.model.VocabularyEntry;
 import de.sub.goobi.config.ConfigPlugins;
 import de.sub.goobi.config.ConfigurationHelper;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.BeanHelper;
 import de.sub.goobi.helper.FacesContextHelper;
 import de.sub.goobi.helper.Helper;
@@ -1163,7 +1163,7 @@ public class EntityEditorWorkflowPlugin implements IWorkflowPlugin {
         if (configuration == null) {
             try {
                 XMLConfiguration config = ConfigPlugins.getPluginConfig(title);
-                config.setExpressionEngine(new XPathExpressionEngine());
+                config.setExpressionEngine(new SafeXPathExpressionEngine());
                 configuration = new EntityConfig(config, true);
                 sourceVocabulary = vocabularyAPIManager.vocabularies().get(configuration.getSourceVocabularyId());
             } catch (RuntimeException e) {
